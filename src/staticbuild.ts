@@ -825,6 +825,9 @@ export default async function staticbuild(options: StaticBuildOptions) {
               const absoluteInputPath = path.join(options.inputDirectory, relativeInputPath)
 
               if (fs.statSync(absoluteInputPath).isDirectory()) {
+                // @TODO: Not sure what is going on here. Seems only checks
+                // directories one level deep? Look into it, looks bugged, also
+                // with it's file ID.
                 for (const file of scan(absoluteInputPath)) {
                   if (file.isDirectory) continue
 
@@ -834,9 +837,12 @@ export default async function staticbuild(options: StaticBuildOptions) {
                   })
                 }
               } else {
+                const outputPath = path.join(options.outputDirectory, relativeInputPath)
+
+                const fileID = hash(outputPath)
                 outputFiles.set(fileID, {
                   inputPath: path.join(options.inputDirectory, relativeInputPath),
-                  outputPath: path.join(options.outputDirectory, relativeInputPath),
+                  outputPath,
                 })
               }
             }
