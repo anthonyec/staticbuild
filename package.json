@@ -28,7 +28,7 @@
   "dependencies": {
     "markdown-wasm": "^1.2.0",
     "mustache": "^4.2.0",
-    "node-html-parser": "^7.0.2"
+    "node-html-parser": "^9.0.22"
   },
   "devDependencies": {
     "@tsconfig/node24": "^24.0.4",
